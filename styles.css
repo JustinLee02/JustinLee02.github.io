@@ -62,7 +62,12 @@ nav a.is-active { border-color: var(--coral); color: var(--coral); font-weight: 
 .hero-card h2 { font-size: 32px; }
 .hero-card-copy { font-size: 15px; line-height: 1.5; margin: 12px 0 0; }
 .hero-card a { font-size: 14px; font-weight: 600; margin-top: auto; padding-top: 22px; text-decoration: none; }
-.hero-card--availability, .hero-card--github { background: var(--cream); border-top: 4px solid var(--coral); color: var(--navy); }
+.hero-card--availability, .hero-card--github {
+  background: var(--cream);
+  border: 0;
+  border-top: 4px solid var(--coral);
+  color: var(--navy);
+}
 .eyebrow, .date { color: var(--coral); font-size: 12px; letter-spacing: .1em; margin: 0 0 22px; }
 h1, h2 { font-family: Lora, Georgia, serif; font-weight: 400; letter-spacing: -0.04em; }
 h2 { font-size: 42px; line-height: 1.1; margin: 0; }
