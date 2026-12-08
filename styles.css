@@ -56,13 +56,13 @@ nav a.is-active { border-color: var(--coral); color: var(--coral); font-weight: 
 .hero-grid { align-items: stretch; display: grid; gap: 88px; grid-template-columns: minmax(0, 1fr) 416px; padding-top: 52px; }
 .hero-grid--cards { min-height: 358px; }
 .hero-blank { min-height: 1px; }
-.hero-card-stack { display: flex; flex-direction: column; gap: 18px; }
-.hero-card { display: flex; flex: 1; flex-direction: column; min-height: 170px; padding: 26px 28px; }
-.hero-card .eyebrow { margin-bottom: 10px; }
-.hero-card h2 { font-size: 32px; }
-.hero-card-copy { font-size: 15px; line-height: 1.5; margin: 12px 0 0; }
-.hero-card a { font-size: 14px; font-weight: 600; margin-top: auto; padding-top: 22px; text-decoration: none; }
-.hero-card--scholar, .hero-card--github {
+.hero-card-stack { display: flex; flex-direction: column; gap: 12px; }
+.hero-card { display: flex; flex: 1; flex-direction: column; min-height: 112px; padding: 14px 24px; }
+.hero-card .eyebrow { margin-bottom: 4px; }
+.hero-card h2 { font-size: 24px; }
+.hero-card-copy { font-size: 13.5px; line-height: 1.4; margin: 4px 0 0; }
+.hero-card a { font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 8px; text-decoration: none; }
+.hero-card--availability, .hero-card--scholar, .hero-card--github {
   background: var(--cream);
   border: 0;
   border-top: 4px solid var(--coral);
