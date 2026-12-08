@@ -281,11 +281,18 @@
         border-radius: 12px;
         padding: 14px;
       }
-      figure img {
+      figure img,
+      figure video {
         width: 100%;
         height: auto;
         display: block;
         border-radius: 6px;
+      }
+      .teaser {
+        margin: 0 auto 12px;
+      }
+      .teaser figure {
+        margin: 0;
       }
       figcaption {
         font-size: 13.5px;
@@ -422,6 +429,18 @@
             Formulation
           </a>
         </div>
+      </div>
+
+      <!-- Teaser Demo -->
+      <div class="container teaser">
+        <figure>
+          <video autoplay loop muted playsinline controls>
+            <source src="assets/demo.mp4" type="video/mp4" />
+          </video>
+          <figcaption style="text-align: center;">
+            <strong>1v1 F-16 WVR Dogfighting Demo.</strong> Our Continuous PPO agent (<code>justin</code>, red) executing energy-preserving turns and center-cone tracking in JSBSim.
+          </figcaption>
+        </figure>
       </div>
 
       <!-- Abstract -->
