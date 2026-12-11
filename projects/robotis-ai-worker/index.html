@@ -223,7 +223,7 @@
       .abstract-body {
         max-width: 780px;
         margin: 0 auto;
-        text-align: left;
+        text-align: justify;
         font-size: 15.5px;
       }
 
@@ -466,7 +466,7 @@
           <h2>Abstract</h2>
           <div class="abstract-body">
             <p>
-              This project explores real-world visuomotor imitation learning on the <strong>ROBOTIS AI Worker</strong> (<code>f2</code>) platform using <strong>Action Chunking with Transformers (ACT)</strong> in LeRobot. Rather than relying on external benchmarks, we directly teleoperated the robot in-house at 15 Hz with dual-view RGB cameras (head and right-wrist) to build and release two custom right-arm manipulation datasets: <strong>water bottle picking</strong> (<code>KAUTIS/pick_water_right_only</code>, 101 episodes) and <strong>placing</strong> (<code>KAUTIS/place_version1_segmented_right_only</code>, 101 episodes). Because our real-world lab recordings suffered from heavy background visual noise—such as people walking across the scene—we applied <strong>SAM2</strong> background segmentation to our place recordings to isolate task-relevant foreground regions while preserving object positions. Using our self-collected data, we train end-to-end ACT policies predicting 100-step action chunks, establishing a foundation for upcoming VLA benchmarks and behavior-tree-based long-horizon task planning.
+              This project explores real-world visuomotor imitation learning on the <strong>ROBOTIS AI Worker</strong> (<code>f2</code>) platform using <strong>Action Chunking with Transformers (ACT)</strong> in LeRobot. Rather than relying on external benchmarks, we directly teleoperated the robot in-house at 15 Hz with dual-view RGB cameras (head and right-wrist) to build and release two custom right-arm manipulation datasets: <strong>water bottle picking</strong> (101 episodes) and <strong>placing</strong> (101 episodes). Because our real-world lab recordings suffered from heavy background visual noise—such as people walking across the scene—we applied <strong>SAM2</strong> background segmentation to our place recordings to isolate task-relevant foreground regions while preserving object positions. Using our self-collected data, we train end-to-end ACT policies predicting 100-step action chunks, establishing a foundation for upcoming VLA benchmarks and behavior-tree-based long-horizon task planning.
             </p>
           </div>
         </div>
