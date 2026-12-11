@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ACT Imitation Learning for Right-Arm Water Bottle Pick-and-Place on the ROBOTIS AI Worker Platform with SAM2 Background Segmentation."
+    />
+    <title>ROBOTIS AI Worker Demo (ACT) | Soohyun Lee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    ></script>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f7f8fa;
+        --border: #e5e7eb;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --heading: #111827;
+        --accent: #2563eb;
+        --accent-soft: #eff6ff;
+        --pill-bg: #24292f;
+        --pill-hover: #374151;
+        --max-w: 920px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      .topbar {
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .topbar-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .topbar-home {
+        color: var(--heading);
+        font-weight: 600;
+      }
+      .topbar-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .topbar-links a {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .topbar-links a:hover {
+        color: var(--heading);
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Nerfies Hero */
+      .hero {
+        text-align: center;
+        padding: 56px 0 36px;
+      }
+      .venue-badge {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+        font-weight: 700;
+        color: var(--heading);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0 auto 18px;
+        max-width: 820px;
+      }
+      .authors {
+        font-size: 18px;
+        font-weight: 500;
+        margin: 0 0 6px;
+      }
+      .affiliation {
+        font-size: 15px;
+        color: var(--muted);
+        margin: 0 0 26px;
+      }
+      .pill-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--pill-bg);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 9px 18px;
+        border-radius: 999px;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .pill:hover {
+        background: var(--pill-hover);
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+      .pill svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      /* Key Metrics Strip */
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        max-width: 680px;
+        margin: 30px auto 6px;
+      }
+      .metric-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 14px;
+        text-align: center;
+      }
+      .metric-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--heading);
+        line-height: 1.2;
+      }
+      .metric-label {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* Sections */
+      section {
+        padding: 34px 0;
+        border-top: 1px solid var(--border);
+      }
+      section.abstract-section {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        margin-top: 20px;
+      }
+      section.abstract-section + section {
+        border-top: 0;
+      }
+      h2 {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--heading);
+        letter-spacing: -0.02em;
+        margin: 0 0 16px;
+        text-align: center;
+      }
+      h3 {
+        font-size: 1.12rem;
+        font-weight: 600;
+        color: var(--heading);
+        margin: 24px 0 10px;
+      }
+      p { margin: 0 0 14px; }
+      ul { margin: 0 0 16px; padding-left: 22px; }
+      li { margin-bottom: 6px; }
+
+      .abstract-body {
+        max-width: 780px;
+        margin: 0 auto;
+        text-align: justify;
+        font-size: 15.5px;
+      }
+
+      /* Callouts */
+      .callout {
+        background: var(--accent-soft);
+        border-left: 4px solid var(--accent);
+        border-radius: 0 8px 8px 0;
+        padding: 14px 18px;
+        margin: 16px 0;
+        font-size: 14.5px;
+      }
+      .callout strong { color: var(--heading); }
+
+      /* Tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 14px 0 18px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th, td {
+        padding: 10px 13px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--surface);
+        color: var(--heading);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      tr:last-child td { border-bottom: 0; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      /* Figures */
+      figure {
+        margin: 18px 0;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      figure img,
+      figure video {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+      }
+      .teaser {
+        margin: 0 auto 12px;
+      }
+      .teaser figure {
+        margin: 0;
+      }
+      figcaption {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 12px;
+        line-height: 1.55;
+      }
+
+      /* Two-column cards */
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin: 14px 0;
+      }
+      .info-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+      .info-card h3 { margin-top: 0; }
+
+      details.spec-toggle {
+        margin: 14px 0 18px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+      details.spec-toggle summary {
+        cursor: pointer;
+        padding: 12px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--heading);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      details.spec-toggle summary::-webkit-details-marker { display: none; }
+      details.spec-toggle summary::after {
+        content: '+';
+        font-size: 18px;
+        color: var(--muted);
+        line-height: 1;
+      }
+      details.spec-toggle[open] summary::after { content: '−'; }
+      details.spec-toggle .table-wrap {
+        margin: 0;
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 0 0 10px 10px;
+        background: #ffffff;
+      }
+
+      code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.88em;
+        background: #f1f5f9;
+        padding: 2px 5px;
+        border-radius: 4px;
+        color: #0f172a;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0 42px;
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 720px) {
+        .metrics-grid { grid-template-columns: 1fr; }
+        .two-col { grid-template-columns: 1fr; }
+        .topbar-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="topbar-home" href="../../index.html">← Soohyun Lee</a>
+        <nav class="topbar-links" aria-label="Section navigation">
+          <a href="#abstract">Abstract</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#policy">ACT Policy</a>
+          <a href="#compute">Environment</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Nerfies-style Title Block -->
+      <div class="container hero">
+        <span class="venue-badge">ROBOTIS AI Worker · LeRobot ACT</span>
+        <h1>ROBOTIS AI Worker Demo:<br />ACT Imitation Learning for Pick-and-Place Manipulation</h1>
+        <p class="authors">
+          <a href="../../index.html">Soohyun Lee</a>
+        </p>
+        <p class="affiliation">Department of Software, Korea Aerospace University · 2026.10 – 2026.12</p>
+
+        <div class="pill-row">
+          <a
+            class="pill"
+            href="https://huggingface.co/datasets/KAUTIS/pick_water_right_only"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V3zm0 5a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V8zm1 4a1 1 0 00-1 1v1a1 1 0 001 1h10a1 1 0 001-1v-1a1 1 0 00-1-1H3z"/>
+            </svg>
+            Pick Dataset (HF)
+          </a>
+          <a
+            class="pill"
+            href="https://huggingface.co/datasets/KAUTIS/place_version1_segmented_right_only"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V3zm0 5a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V8zm1 4a1 1 0 00-1 1v1a1 1 0 001 1h10a1 1 0 001-1v-1a1 1 0 00-1-1H3z"/>
+            </svg>
+            Place Dataset (SAM2)
+          </a>
+          <a
+            class="pill"
+            href="https://huggingface.co/KAUTIS/pick_water_right_only_act_50k"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 1l6.5 3.75v7.5L8 16l-6.5-3.75v-7.5L8 1zm0 1.73L3 5.62v4.76l5 2.89 5-2.89V5.62L8 2.73z"/>
+            </svg>
+            Model Checkpoint
+          </a>
+          <a class="pill" href="#policy">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 2h12v2H2V2zm0 5h12v2H2V7zm0 5h8v2H2v-2z"/>
+            </svg>
+            ACT Setup
+          </a>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">101</div>
+            <div class="metric-label">Pick Episodes (15 FPS)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">101</div>
+            <div class="metric-label">Place Episodes (SAM2)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">50k</div>
+            <div class="metric-label">ACT Training Steps</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teaser Demo (Uncomment when assets/demo.mp4 is ready)
+      <div class="container teaser">
+        <figure>
+          <video autoplay loop muted playsinline controls>
+            <source src="assets/demo.mp4" type="video/mp4" />
+          </video>
+          <figcaption style="text-align: center;">
+            <strong>ROBOTIS AI Worker Rollout Demo.</strong> Autonomous right-arm pick-and-place trained with ACT in LeRobot.
+          </figcaption>
+        </figure>
+      </div>
+      -->
+
+      <!-- Abstract -->
+      <section class="abstract-section" id="abstract">
+        <div class="container">
+          <h2>Abstract</h2>
+          <div class="abstract-body">
+            <p>
+              This project explores real-world visuomotor imitation learning on the <strong>ROBOTIS AI Worker</strong> (<code>f2</code>) platform using <strong>Action Chunking with Transformers (ACT)</strong> in LeRobot. We collect teleoperated right-arm manipulation datasets at 15 Hz with dual-view RGB observations (head and right-wrist cameras) for two core primitives: <strong>water bottle picking</strong> (<code>KAUTIS/pick_water_right_only</code>, 101 episodes) and <strong>placing</strong> (<code>KAUTIS/place_version1_segmented_right_only</code>, 101 episodes). Because real-world recordings in a shared lab space suffered from heavy background visual noise—such as people walking across the scene—we preprocess the place dataset with <strong>SAM2</strong> background segmentation to isolate task-relevant foreground regions while preserving object positions. We train end-to-end ACT policies predicting 100-step action chunks, establishing a foundation for upcoming VLA benchmarks and behavior-tree-based long-horizon task planning.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Task & Dataset -->
+      <section id="dataset">
+        <div class="container">
+          <h2>1. Task &amp; Datasets</h2>
+          <p>
+            We decompose right-arm manipulation into two distinct visuomotor skills—<strong>Pick</strong> (grasping a water bottle) and <strong>Place</strong> (placing it down)—collected via teleoperation and packaged in LeRobot <code>v3.0</code> format on Hugging Face with synchronized dual RGB streams (<code>cam_head</code> at <code>1280 × 720</code> and <code>cam_right_wrist</code> at <code>424 × 240</code>).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th>Hugging Face Dataset</th>
+                  <th class="num">Episodes</th>
+                  <th class="num">FPS</th>
+                  <th>Preprocessing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pick (Water Bottle)</strong></td>
+                  <td>
+                    <a href="https://huggingface.co/datasets/KAUTIS/pick_water_right_only" target="_blank" rel="noreferrer">
+                      <code>KAUTIS/pick_water_right_only</code> ↗
+                    </a>
+                  </td>
+                  <td class="num">101</td>
+                  <td class="num">15</td>
+                  <td>Raw dual-view RGB (head + right wrist)</td>
+                </tr>
+                <tr>
+                  <td><strong>Place (Segmented)</strong></td>
+                  <td>
+                    <a href="https://huggingface.co/datasets/KAUTIS/place_version1_segmented_right_only" target="_blank" rel="noreferrer">
+                      <code>KAUTIS/place_version1_segmented_right_only</code> ↗
+                    </a>
+                  </td>
+                  <td class="num">101</td>
+                  <td class="num">15</td>
+                  <td><strong>SAM2</strong> background masking to remove passersby &amp; clutter</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why SAM2 Background Segmentation?</h3>
+          <p>
+            During real-world data collection for the <strong>Place</strong> task, the camera view frequently captured background clutter and dynamic visual noise—most notably people walking through the front and background of the workspace. End-to-end visuomotor policies trained directly on raw RGB frames are sensitive to such out-of-distribution visual distractors, causing trajectory drift or grasp/place failures even when the robot and target object geometry are unchanged.
+          </p>
+          <p>
+            To make the policy robust to background noise, we apply <strong>SAM2</strong> to segment task-relevant foreground regions and mask out the background while keeping objects in their original pixel locations and scales (preserving spatial cues for the policy).
+          </p>
+          <div class="callout">
+            <strong>Related Work — ARRO (<em>IEEE RA-L 2026</em>):</strong> Our background-masking strategy aligns with <strong>ARRO</strong> (<em>IEEE Robotics and Automation Letters</em>, 2026), which demonstrated that masking out background distractors while retaining the target object and gripper in-place substantially improves real-robot manipulation robustness—raising grasping success under visual distractors from <strong>30%</strong> on raw images to <strong>70%</strong> with foreground-only masking (and up to <strong>90%</strong> with a fixed reference grid).
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ACT Policy Architecture & Training -->
+      <section id="policy">
+        <div class="container">
+          <h2>2. ACT Policy Architecture &amp; Training</h2>
+          <p>
+            <strong>Action Chunking with Transformers (ACT)</strong> models multimodal human demonstrations with a Conditional VAE (CVAE) and predicts a sequence of future actions at once rather than single-step reactions, reducing compounding errors and producing smoother real-robot trajectories.
+          </p>
+
+          <div class="two-col">
+            <div class="info-card">
+              <h3>Model Architecture</h3>
+              <ul style="margin-bottom:0;">
+                <li><strong>Vision Backbone:</strong> <code>ResNet-18</code> pretrained on ImageNet-1K (<code>ResNet18_Weights.IMAGENET1K_V1</code>)</li>
+                <li><strong>Transformer:</strong> <code>dim_model = 512</code>, 8 attention heads, FFN <code>3200</code> (<code>ReLU</code>, dropout <code>0.1</code>)</li>
+                <li><strong>Depth:</strong> 4 Transformer encoder layers + 1 Transformer decoder layer</li>
+                <li><strong>CVAE Latent:</strong> <code>latent_dim = 32</code>, 4 VAE encoder layers, <code>kl_weight = 10.0</code></li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>Chunking &amp; Optimization</h3>
+              <ul style="margin-bottom:0;">
+                <li><strong>Action Chunking:</strong> <code>chunk_size = 100</code>, <code>n_action_steps = 100</code> (~6.67 s horizon at 15 FPS), <code>n_obs_steps = 1</code></li>
+                <li><strong>Temporal Ensembling:</strong> Disabled (<code>temporal_ensemble_coeff = null</code>)</li>
+                <li><strong>Optimization:</strong> <code>lr = 1e-5</code> (policy &amp; backbone), <code>weight_decay = 1e-4</code>, FP32 (<code>use_amp = false</code>)</li>
+                <li><strong>Checkpoint:</strong> Published at <a href="https://huggingface.co/KAUTIS/pick_water_right_only_act_50k" target="_blank" rel="noreferrer"><code>KAUTIS/pick_water_right_only_act_50k</code> ↗</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="spec-toggle">
+            <summary>View full ACT configuration (from <code>config.json</code>)</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>type</code></td>
+                    <td><code>act</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>n_obs_steps</code> / <code>chunk_size</code> / <code>n_action_steps</code></td>
+                    <td><code>1</code> / <code>100</code> / <code>100</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>vision_backbone</code></td>
+                    <td><code>resnet18</code> (<code>IMAGENET1K_V1</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>dim_model</code> / <code>n_heads</code> / <code>dim_feedforward</code></td>
+                    <td><code>512</code> / <code>8</code> / <code>3200</code> (<code>relu</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>n_encoder_layers</code> / <code>n_decoder_layers</code></td>
+                    <td><code>4</code> / <code>1</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>use_vae</code> / <code>latent_dim</code> / <code>n_vae_encoder_layers</code> / <code>kl_weight</code></td>
+                    <td><code>true</code> / <code>32</code> / <code>4</code> / <code>10.0</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>normalization_mapping</code></td>
+                    <td><code>VISUAL: MEAN_STD</code>, <code>STATE: MEAN_STD</code>, <code>ACTION: MEAN_STD</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>optimizer_lr</code> / <code>optimizer_lr_backbone</code> / <code>optimizer_weight_decay</code></td>
+                    <td><code>1e-5</code> / <code>1e-5</code> / <code>1e-4</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>dropout</code> / <code>use_amp</code> / <code>temporal_ensemble_coeff</code></td>
+                    <td><code>0.1</code> / <code>false</code> / <code>null</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 3. Compute & Hardware Environment -->
+      <section id="compute">
+        <div class="container">
+          <h2>3. Hardware &amp; Compute Environment</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Specification / Configuration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Robot Platform</strong></td>
+                  <td>ROBOTIS AI Worker (<code>f2</code>, right-arm manipulation + dual RGB cameras)</td>
+                </tr>
+                <tr>
+                  <td><strong>Operating System</strong></td>
+                  <td>Ubuntu Linux</td>
+                </tr>
+                <tr>
+                  <td><strong>GPU</strong></td>
+                  <td>NVIDIA GeForce RTX 5060 Ti (16 GB VRAM)</td>
+                </tr>
+                <tr>
+                  <td><strong>CPU</strong></td>
+                  <td>AMD Ryzen 5 7500F (6 Cores / 12 Threads)</td>
+                </tr>
+                <tr>
+                  <td><strong>Framework</strong></td>
+                  <td>LeRobot (<code>v3.0</code> dataset format, PyTorch CUDA training &amp; inference)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Demo & Roadmap -->
+      <section id="roadmap">
+        <div class="container">
+          <h2>4. Rollout Demos &amp; Next Steps</h2>
+          <div class="callout">
+            <strong>Demo Videos Coming Soon:</strong> Real-robot rollout clips for both Pick and SAM2-segmented Place policies on the ROBOTIS AI Worker will be added to this page shortly.
+          </div>
+          <ul>
+            <li><strong>Short-term:</strong> Upload autonomous rollout videos and evaluate pick-and-place robustness with and without SAM2 background masking.</li>
+            <li><strong>Policy Comparison:</strong> Benchmark Vision-Language-Action (VLA) models on the same datasets and compare generalization against ACT.</li>
+            <li><strong>Long-Horizon Integration:</strong> Connect learned Pick and Place primitives as executable leaf actions inside LLM-generated Behavior Trees for multi-step robotic task planning.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        Project page inspired by <a href="https://nerfies.github.io" target="_blank" rel="noreferrer">Nerfies</a> · © 2026 <a href="../../index.html">Soohyun Lee</a>
+      </div>
+    </footer>
+  </body>
+</html>
