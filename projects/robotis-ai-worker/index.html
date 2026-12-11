@@ -399,7 +399,7 @@
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V3zm0 5a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V8zm1 4a1 1 0 00-1 1v1a1 1 0 001 1h10a1 1 0 001-1v-1a1 1 0 00-1-1H3z"/>
             </svg>
-            Pick Dataset (HF)
+            Pick Dataset (Ours)
           </a>
           <a
             class="pill"
@@ -410,7 +410,7 @@
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V3zm0 5a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V8zm1 4a1 1 0 00-1 1v1a1 1 0 001 1h10a1 1 0 001-1v-1a1 1 0 00-1-1H3z"/>
             </svg>
-            Place Dataset (SAM2)
+            Place Dataset (Ours)
           </a>
           <a
             class="pill"
@@ -421,7 +421,7 @@
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 1l6.5 3.75v7.5L8 16l-6.5-3.75v-7.5L8 1zm0 1.73L3 5.62v4.76l5 2.89 5-2.89V5.62L8 2.73z"/>
             </svg>
-            Model Checkpoint
+            Model Checkpoint (Ours)
           </a>
           <a class="pill" href="#policy">
             <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -434,11 +434,11 @@
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-value">101</div>
-            <div class="metric-label">Pick Episodes (15 FPS)</div>
+            <div class="metric-label">Self-Collected Pick Episodes</div>
           </div>
           <div class="metric-card">
             <div class="metric-value">101</div>
-            <div class="metric-label">Place Episodes (SAM2)</div>
+            <div class="metric-label">Self-Collected Place Episodes</div>
           </div>
           <div class="metric-card">
             <div class="metric-value">50k</div>
@@ -466,7 +466,7 @@
           <h2>Abstract</h2>
           <div class="abstract-body">
             <p>
-              This project explores real-world visuomotor imitation learning on the <strong>ROBOTIS AI Worker</strong> (<code>f2</code>) platform using <strong>Action Chunking with Transformers (ACT)</strong> in LeRobot. We collect teleoperated right-arm manipulation datasets at 15 Hz with dual-view RGB observations (head and right-wrist cameras) for two core primitives: <strong>water bottle picking</strong> (<code>KAUTIS/pick_water_right_only</code>, 101 episodes) and <strong>placing</strong> (<code>KAUTIS/place_version1_segmented_right_only</code>, 101 episodes). Because real-world recordings in a shared lab space suffered from heavy background visual noise—such as people walking across the scene—we preprocess the place dataset with <strong>SAM2</strong> background segmentation to isolate task-relevant foreground regions while preserving object positions. We train end-to-end ACT policies predicting 100-step action chunks, establishing a foundation for upcoming VLA benchmarks and behavior-tree-based long-horizon task planning.
+              This project explores real-world visuomotor imitation learning on the <strong>ROBOTIS AI Worker</strong> (<code>f2</code>) platform using <strong>Action Chunking with Transformers (ACT)</strong> in LeRobot. Rather than relying on external benchmarks, we directly teleoperated the robot in-house at 15 Hz with dual-view RGB cameras (head and right-wrist) to build and release two custom right-arm manipulation datasets: <strong>water bottle picking</strong> (<code>KAUTIS/pick_water_right_only</code>, 101 episodes) and <strong>placing</strong> (<code>KAUTIS/place_version1_segmented_right_only</code>, 101 episodes). Because our real-world lab recordings suffered from heavy background visual noise—such as people walking across the scene—we applied <strong>SAM2</strong> background segmentation to our place recordings to isolate task-relevant foreground regions while preserving object positions. Using our self-collected data, we train end-to-end ACT policies predicting 100-step action chunks, establishing a foundation for upcoming VLA benchmarks and behavior-tree-based long-horizon task planning.
             </p>
           </div>
         </div>
@@ -475,9 +475,9 @@
       <!-- 1. Task & Dataset -->
       <section id="dataset">
         <div class="container">
-          <h2>1. Task &amp; Datasets</h2>
+          <h2>1. Task &amp; Self-Collected Datasets</h2>
           <p>
-            We decompose right-arm manipulation into two distinct visuomotor skills—<strong>Pick</strong> (grasping a water bottle) and <strong>Place</strong> (placing it down)—collected via teleoperation and packaged in LeRobot <code>v3.0</code> format on Hugging Face with synchronized dual RGB streams (<code>cam_head</code> at <code>1280 × 720</code> and <code>cam_right_wrist</code> at <code>424 × 240</code>).
+            We decompose right-arm manipulation into two distinct visuomotor skills—<strong>Pick</strong> (grasping a water bottle) and <strong>Place</strong> (placing it down). All 202 demonstrations were directly collected by us via real-robot teleoperation on the ROBOTIS AI Worker, converted to LeRobot <code>v3.0</code> format, and published on Hugging Face with synchronized dual RGB streams (<code>cam_head</code> at <code>1280 × 720</code> and <code>cam_right_wrist</code> at <code>424 × 240</code>).
           </p>
 
           <div class="table-wrap">
@@ -485,10 +485,10 @@
               <thead>
                 <tr>
                   <th>Skill</th>
-                  <th>Hugging Face Dataset</th>
+                  <th>Released Dataset (Ours)</th>
                   <th class="num">Episodes</th>
                   <th class="num">FPS</th>
-                  <th>Preprocessing</th>
+                  <th>Data Collection &amp; Preprocessing</th>
                 </tr>
               </thead>
               <tbody>
@@ -501,7 +501,7 @@
                   </td>
                   <td class="num">101</td>
                   <td class="num">15</td>
-                  <td>Raw dual-view RGB (head + right wrist)</td>
+                  <td>Self-collected via teleoperation · raw dual-view RGB</td>
                 </tr>
                 <tr>
                   <td><strong>Place (Segmented)</strong></td>
@@ -512,7 +512,7 @@
                   </td>
                   <td class="num">101</td>
                   <td class="num">15</td>
-                  <td><strong>SAM2</strong> background masking to remove passersby &amp; clutter</td>
+                  <td>Self-collected via teleoperation + <strong>SAM2</strong> background masking</td>
                 </tr>
               </tbody>
             </table>
